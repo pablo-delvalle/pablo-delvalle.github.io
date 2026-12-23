@@ -1,5 +1,22 @@
-# Portfolio
+# Pablo Delvalle | Portfolio
 
-Personal site of Pablo Delvalle, software developer: https://pablo-delvalle.github.io/
+My personal site: projects, how I work and how to reach me.
 
-Plain HTML, CSS and JavaScript, with no build step. The page is in English and Spanish; the texts are in `pagina.js`.
+**Live:** https://pablo-delvalle.github.io
+
+## Features
+
+- English and Spanish, with the choice saved for the next visit.
+- One view per section, with a menu that is always at hand and working back and forward buttons.
+- Responsive layout for phone and desktop.
+
+## Built with
+
+HTML, CSS and JavaScript. No frameworks, no build step.
+
+## Structure
+
+- `index.html`: page content
+- `estilos.css`: styles
+- `pagina.js`: translations and interactions
+- `img/`: images and icons

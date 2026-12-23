@@ -36,3 +36,37 @@ if('IntersectionObserver' in window){
   const ojo=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('ya');ojo.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
   ver.forEach(e=>ojo.observe(e));
 }
+
+const cabecera=document.querySelector('.top'),lienzo=document.querySelector('.mx'),vistas=[...document.querySelector('.vistas').children];
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let vistaActual='',espera=0;
+const fondo=()=>cabecera.classList.toggle('f',scrollY>24);
+function mostrar(id){
+  const destino=vistas.find(e=>e.id===id)||vistas[0];
+  vistaActual=destino.id;
+  vistas.forEach(e=>e.classList.toggle('v',e===destino));
+  destino.querySelectorAll('.ve').forEach(e=>e.classList.add('ya'));
+  q('.top nav a').forEach(a=>a.hash.slice(1)===vistaActual?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  scrollTo({top:0,behavior:'instant'});fondo();
+  return destino;
+}
+function cambiar(id){
+  clearTimeout(espera);
+  const mover=()=>{const d=mostrar(id);d.tabIndex=-1;d.focus({preventScroll:true})};
+  if(quieto){mover();return}
+  lienzo.classList.add('sale');
+  espera=setTimeout(()=>{mover();lienzo.classList.remove('sale')},170);
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();
+  const id=a.getAttribute('href').slice(1);
+  if(id===vistaActual){scrollTo({top:0,behavior:quieto?'auto':'smooth'});return}
+  history.pushState({vista:id},'',location.pathname);
+  cambiar(id);
+});
+addEventListener('popstate',e=>{const id=e.state?.vista??location.hash.slice(1);if(location.hash)history.replaceState({vista:id},'',location.pathname);cambiar(id)});
+addEventListener('scroll',fondo,{passive:true});
+history.scrollRestoration='manual';
+{const id=location.hash.slice(1)||history.state?.vista||'';history.replaceState({vista:id},'',location.pathname);mostrar(id)}
